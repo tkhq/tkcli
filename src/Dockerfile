@@ -18,6 +18,7 @@ RUN go env -w GOSUMDB=sum.golang.org
 ARG BUILD_SRC_DIR
 ARG GO_BUILDFLAGS="-trimpath -buildvcs=false"
 ARG GO_LDFLAGS="-s -w -buildid= -extldflags=-static"
+ARG VERSION=dev
 ARG GOOS
 ARG GOARCH
 
@@ -34,7 +35,7 @@ WORKDIR /home/user/tkcli/src/cmd/turnkey
 RUN go env GOMODCACHE
 RUN --mount=type=cache,target=/go/pkg/mod go build \
   ${GO_BUILDFLAGS} \
-  -ldflags="${GO_LDFLAGS}" \
+  -ldflags="${GO_LDFLAGS} -X github.com/tkhq/tkcli/src/cmd/turnkey/pkg.versionString=${VERSION}" \
   -o /home/user/bin/app .
 
 FROM base AS turnkey
