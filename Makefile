@@ -110,7 +110,7 @@ define determine_platform
 endef
 
 define go-build
-	$(call build,$(3),$(2),latest)
+	$(call build,$(3),$(2),$(VERSION))
 	# $(if $(filter package,$(TARGET)),$(BUILDER) save $(REGISTRY)/$(NAME):$(VERSION) -o $@.docker.tar,)
 	# Ignore errors from the docker rm; this is just to ensure no such container exists before we create it.
 	docker rm -f $(2) 2> /dev/null
