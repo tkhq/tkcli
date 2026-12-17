@@ -1,5 +1,8 @@
 # Turnkey CLI
 
+> [!WARNING]
+> **tkcli is deprecated. Do not use it for new work.** Use [`tk`](https://github.com/tkhq/tk), the new Turnkey CLI, instead. tkcli will receive no new features and will be archived.
+
 [![Go Build Status](https://github.com/tkhq/tkcli/actions/workflows/go-build.yml/badge.svg)](https://github.com/tkhq/tkcli/actions/workflows/go-build.yml)
 
 ## Installation
